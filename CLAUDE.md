@@ -1,0 +1,60 @@
+# Pyropolis
+
+Game bắn súng chiến thuật góc nhìn thứ nhất chạy trên trình duyệt, chỉ đấu với bot, công trình phá hủy được. Trả lời người dùng, viết chú thích, commit và chữ trong game bằng **tiếng Việt**.
+
+## Nguyên tắc
+
+- Đây là game **gốc**. Học lối chơi của thể loại thì được; không chép mô hình, âm thanh, hoạt ảnh, bản đồ, bảng thông số hay thương hiệu của game khác.
+- Tên súng là tên súng có thật; thông số và giá tự đặt.
+- Tài nguyên thêm vào phải là CC0 hoặc tự dựng, và ghi nguồn vào `assets/CREDITS.md`.
+
+## Chạy và kiểm thử
+
+```
+node tools/serve.mjs 8080                          # rồi mở http://localhost:8080
+node --input-type=module --check < js/<tệp>.js     # kiểm tra cú pháp
+MAP=range node tools/test/run.js weapons           # một bài thử, cần máy chủ đang chạy và Playwright
+```
+
+Không có bước build, không có gói phụ thuộc: ES module thuần, three.js 0.180 trong `vendor/`. Danh sách bài thử ở `tools/README.md`. Sau khi sửa, chạy tối thiểu:
+
+| Sửa gì | Bài thử |
+| --- | --- |
+| Luật chơi, bot, vũ khí | `weapons`; `match` với `MAP=hanoi MODE=rescue` và `MAP=italy MODE=bomb` |
+| Bản đồ, kết cấu | `struct-intact` trên cả ba bản đồ: nhà nguyên vẹn không được tự sập (`sai: 0`) |
+| Tay, góc nhìn, thay đạn | `view`, `reload`, `grip-closeup`, rồi **xem ảnh** trong `tools/test/out/` |
+| Đạn phóng lựu | `ladder`: mọi nấc phải lệch 0 m |
+| Âm thanh | `sound-decode`, `sound-level`: súng của người chơi phải to hơn súng bot |
+
+`match` đạt khi dòng cuối ghi `again:true`. `again:false` nghĩa là chưa chạy hết trận, thường vì chạy quá nhiều bài cùng lúc: chạy lại riêng.
+
+Trong trang, `window.__g` cho phép điều khiển game: `__g.play()` phải gọi trước khi dùng `__g.game.me`; `__g.manual()` tắt vòng lặp tự động, sau đó dùng `__g.step(n)` và `__g.frame()`.
+
+## Cấu trúc
+
+`README.md` có bảng từng tệp. Các điểm dễ nhầm:
+
+- **Bản đồ** (`italy`, `hanoi`, `range`): 96 × 96 m, voxel 25 cm, lưới 384 × 80 × 384, mặt đất `G = 4` m. Hàm dựng nhận tọa độ mét.
+- **Phe**: `G` = Arche (kiểm soát), `L` = Stasis (kháng chiến). Trong assets, nhân vật vẫn tên `guardia` và `lupi`.
+- **Mã súng** giữ tên cũ, khác tên hiển thị: `falco` M4A1, `lupo` AK-47, `aquila` AWP, `calabrone` MP5, `martello` M249, `toro` Desert Eagle, `volpe` M1911, `gufo` Walther P38, `zanzara` Micro Uzi, `cinghiale` Remington 870, `nibbio` Mosin-Nagant, `istrice` M203, `mazza` búa tạ, `cuneo` mìn phá tường. Súng thêm sau dùng tên thật (`usp`, `p90`, `aug`...).
+- **Hệ trục súng**: nòng về −Z, gốc tọa độ ở tay cầm, đơn vị mét.
+
+### Thêm một khẩu súng
+
+1. Thông số trong `WP` và nhóm mua `BUY` (`js/weapons.js`).
+2. Mô hình: tự dựng trong `js/arsenal.js`, hoặc lưới trong `assets/gun/meshes.json` kèm `IDS` ở `js/guns.js`.
+3. `TRIG` (vị trí cò) và, nếu cần, `RH` (thế tay phải) trong `js/grasp.js`. Các ngón tự khép theo bề mặt súng.
+4. `STYLE` (kiểu thay đạn) trong `js/reload.js`; shotgun nạp từng viên thì không cần.
+5. Vị trí trên màn hình `P` trong `js/view.js`; danh sách mua của bot trong `js/bots.js`.
+
+### Kết cấu chịu lực (`js/struct.js`)
+
+Sau mỗi lần vỡ, phần còn lại được so với bản nguyên vẹn (`W.orig`) theo nhịp vượt, thăng bằng và sức nén, tính rải trên nhiều khung hình. Mái 4 cột khai báo `need` trong `structs` của bản đồ dùng luật riêng ở `checkLoad` (`js/game.js`). Cột phải chạm xà hoặc mái, nếu hở một voxel thì phá cột sẽ không có tác dụng.
+
+## Quy ước
+
+- Mã viết dày, nhiều câu trên một dòng: sửa bằng thay thế chuỗi chính xác và kiểm tra chuỗi chỉ xuất hiện một lần.
+- `assets/snd/pack.json` và các `meshes.json` do công cụ trong `tools/` sinh ra, không sửa tay.
+- Chỉ súng ngắm (có `zooms`) mới ngắm được bằng chuột phải.
+- Không nghe được âm thanh và chỉ đo được bằng số thì nói rõ điều đó với người dùng.
+- Nhánh chính là `master`.
