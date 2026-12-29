@@ -16,12 +16,18 @@ uniform sampler3D uVol; uniform vec3 uVolS,uSky,uBounce,uLamp,uCamP; varying vec
 #endif
 vec3 gVol(vec3 n){vec3 p=VOLP+n*.55;vec4 t=texture(uVol,p/uVolS);if(p.y>19.5)t=vec4(1.,.5,0.,1.);return t.rgb;}`;
 const LIGHT = `
+ #ifdef VIEWMODEL
+  vec3 iblRad0=radiance;
+ #endif
  vec3 nGW=inverseTransformDirection(geometryNormal,viewMatrix); vec3 vg=gVol(inverseTransformDirection(normalize(vNormal),viewMatrix));
  irradiance=uSky*(vg.r*vg.r*.55+vg.r*.45)*(.72+.38*nGW.y)+uBounce*vg.g*(.85-.25*nGW.y)+uLamp*vg.b+vec3(.13,.125,.125);
  #ifdef VIEWMODEL
-  irradiance*=1.05;
+  irradiance*=.62+.62*max(0.,dot(normalize(geometryNormal),vec3(-.44,.78,.44))); // mặt hướng sáng và mặt khuất tách nhau cả khi không có nắng
  #endif
- iblIrradiance=vec3(0.); radiance*=min(1.,vg.r*1.1+vg.g*.25)+.03;`;
+ iblIrradiance=vec3(0.); radiance*=min(1.,vg.r*1.1+vg.g*.25)+.03;
+ #ifdef VIEWMODEL
+  radiance+=iblRad0*.16*(1.-min(1.,vg.r*1.1)); // thép vẫn bắt chút ánh phản chiếu trong chỗ tối
+ #endif`;
 const FOG = `
  { vec3 rd=normalize(vWPos-cameraPosition); float fd=length(vWPos-cameraPosition); float f=1.-exp(-max(0.,fd-6.)*.0042); float s=pow(max(0.,dot(rd,uSunD)),6.);
  gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(uFogC,vec3(1.5,1.12,.74),s*.6),f); }`;
@@ -66,7 +72,7 @@ export function patch(mat, kind, o = {}) {
        { vec2 uvn=${kind === 'voxel' ? '(abs(vON.y)>abs(vON.x)&&abs(vON.y)>abs(vON.z))?vWPos.xz:(abs(vON.x)>abs(vON.z)?vWPos.zy:vWPos.xy)' : 'vUvM'}; vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition); vec2 s0=dFdx(uvn),s1=dFdy(uvn);
         vec3 q1p=cross(q1,normal),q0p=cross(normal,q0); vec3 T=q1p*s0.x+q0p*s1.x,B=q1p*s0.y+q0p*s1.y; float dt=max(dot(T,T),dot(B,B)); float sc=dt==0.?0.:inversesqrt(dt);
         normal=normalize(T*(gN.x*sc)*faceDirection+B*(gN.y*sc)*faceDirection+normal); }`);
-    if (o.view) f = f.replace('#include <lights_physical_fragment>', 'diffuseColor.rgb=diffuseColor.rgb*(1.+.9*exp(-6.*max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))))+.014;\n#include <lights_physical_fragment>');
+    if (o.view) f = f.replace('#include <lights_physical_fragment>', 'diffuseColor.rgb=diffuseColor.rgb*(1.+.9*exp(-6.*max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))))+' + (o.lift || '.014') + ';\n#include <lights_physical_fragment>');
     f = f.replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n' + LIGHT).replace('#include <fog_fragment>', o.view ? '' : FOG); if (o.frag) f = o.frag(f);
     s.fragmentShader = f;
   };

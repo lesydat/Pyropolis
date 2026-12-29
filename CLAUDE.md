@@ -23,6 +23,8 @@ Không có bước build, không có gói phụ thuộc: ES module thuần, thre
 | Luật chơi, bot, vũ khí | `weapons`; `match` với `MAP=hanoi MODE=rescue` và `MAP=italy MODE=bomb` |
 | Bản đồ, kết cấu | `struct-intact` trên cả ba bản đồ: nhà nguyên vẹn không được tự sập (`sai: 0`) |
 | Tay, góc nhìn, thay đạn | `clip` (`TEAM=G` và `TEAM=L`: tay không được xuyên súng), `view`, `grip-closeup`, `reload-closeup`, rồi **xem ảnh** trong `tools/test/out/` |
+| Hình dáng súng | `gallery`, rồi xem ảnh |
+| Va chạm, đồ vật | `walk` trên `italy` và `hanoi` |
 | Đạn phóng lựu | `ladder`: mọi nấc phải lệch 0 m |
 | Âm thanh | `sound-decode`, `sound-level`: súng của người chơi phải to hơn súng bot |
 
@@ -46,6 +48,12 @@ Trong trang, `window.__g` cho phép điều khiển game: `__g.play()` phải g�
 3. `TRIG` (vị trí cò) và, nếu cần, `RH` (thế tay phải) trong `js/grasp.js`. Các ngón tự khép theo bề mặt súng.
 4. `STYLE` (kiểu thay đạn) trong `js/reload.js`; shotgun nạp từng viên thì không cần.
 5. Vị trí trên màn hình `P` trong `js/view.js`; danh sách mua của bot trong `js/bots.js`.
+
+Phần chuyển động là vai trò riêng khi dựng (`EXTRA` trong `js/weapons.js`): `bolt` khóa nòng, `hammer` búa, `rnd` đạn trong băng, `clr` vỏ băng trong suốt, `sh` đạn cài hông, `lid` và `link` nắp nạp và mắt dây đạn M249, `well` lòng ổ băng. `js/view.js` cho chúng chạy theo số đạn thật. Bộ phận đứng yên (ống ngắm, thước ngắm) phải nằm trong `body`, đừng gộp vào `mag`.
+
+### Va chạm với đồ vật
+
+`Items.block` là những vật người chạm vào được. Vật có `solid` hoặc `blk` thì chắn; đồ nhỏ đặt tự do (`soft`) thì bị hích đi (`Actor.kick`). Chỉ vật `solid` mới vào lưới dẫn đường của bot.
 
 ### Tay góc nhìn thứ nhất
 

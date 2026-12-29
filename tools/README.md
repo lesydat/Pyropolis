@@ -11,7 +11,7 @@ Cần Python 3.11 trở lên với `numpy pillow bpy`, và Node cho `lod.mjs` (`
 | Việc | Lệnh |
 | --- | --- |
 | Chuyển súng | `python $P/tools/models/guns.py -- $PWD $PWD/gout glock lupo falco toro` |
-| Dựng súng chi tiết | `GUNS_IN=$PWD/gout python $P/tools/models/build_guns.py $PWD/bg [tên...]` (cần `gout/glock` cho Glock) |
+| Dựng súng chi tiết | `GUNS_IN=$PWD/gout python $P/tools/models/build_guns.py $PWD/bg [tên...]` (mục `lupo_x` là băng đạn ghép thêm vào AK-47) |
 | Đưa súng vào game | `python $P/tools/models/merge.py guns bg` |
 | Dựng nhân vật và bàn tay | `MH_DATA=<dữ liệu MakeHuman> python $P/tools/models/characters.py $P/tools/models chars/char` |
 | Chỉ dựng lại hai nhân vật chính và bàn tay | thêm `HANDS_ONLY=1` trước lệnh trên |
@@ -56,4 +56,6 @@ MAP=hanoi MODE=rescue node tools/test/run.js match
 | `sound-decode`, `sound-level` | Giải mã và độ to âm thanh |
 | `clip` | Đo tay xuyên vào súng lúc cầm và suốt lúc thay đạn (`G="usp lupo"`, `TEAM=G`) |
 | `reload-closeup` | Cận cảnh tay lúc thay đạn (`C="lupo:.5 falco*:.5 he:-1"`) |
+| `gallery` | Ảnh từng khẩu ở 4 góc, không có tay (`G="glock usp" T=1`) |
+| `walk` | Đi thẳng vào từng loại đồ vật: vật phải chắn hoặc bị hích đi, đếm số khung người lọt qua |
 | `view`, `reload`, `grip-closeup`, `sunlight` | Ảnh góc nhìn, thay đạn, tay cầm, ánh sáng (`G="glock falco"`) |
