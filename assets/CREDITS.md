@@ -1,0 +1,11 @@
+# Nguồn tài nguyên
+
+Tất cả đều là CC0 (phạm vi công cộng), đã được chuyển đổi, rút gọn và trộn lại cho game này.
+
+- **Nhân vật** (cơ thể, da, quần áo, tóc, giày): dữ liệu MakeHuman, http://www.makehumancommunity.org — Data Collection AB, Joel Palmius, Jonas Hauquier và cộng đồng. Áo giáp, mũ, mặt nạ, găng tay được dựng riêng cho game.
+- **Vật liệu và đồ vật**: Poly Haven, https://polyhaven.com, và ambientCG, https://ambientcg.com.
+  Đồ vật: wooden_crate_01, wooden_crate_02, wine_barrel_01, small_lpg_tank, exterior_aircon_unit, painted_wooden_chair_01, painted_wooden_bench, painted_wooden_table, chinese_sofa, chinese_cabinet, chinese_console_table, chinese_tea_table, cement_bag, potted_plant_02, potted_plant_04, antique_ceramic_vase_01, ceramic_vase_01, ceramic_vase_02, wooden_display_shelves_01, wooden_bucket_01, boombox, vintage_day_bed.
+- **Vũ khí**: service_pistol, bolt_action_rifle_7_62, sledgehammer_01 từ Poly Haven; các mẫu còn lại từ OpenGameArt (https://opengameart.org/content/…): akm, m4a1-assault-rifle, pistol-5, desert-eagle-0, micro-uzi-untextured, shotgun-1, various-small-arms-assault-rifles-sniper-pistol (SVD, theo giấy phép CC0), high-poly-glock-18-no-textures, m16-assualt-rifle, benelli-m1, smg-10-3d, mk2-grenade. Các súng còn lại (MP5, AWP, M249, USP, P228, Five-seveN, TMP, UMP45, P90, Galil, FAMAS, AUG, SG 552, SG 550, Benelli M4, Scout) do game tự dựng hình.
+- **Âm thanh** (CC0, từ https://opengameart.org/content/…): the-free-firearm-sound-library (bản thu súng thật); superpowers-assets-sound-effects (lớp tiếng súng và lớp trầm, Sparklin Labs); chunky-explosion, explosion-0, muffled-distant-explosion, explosion-somewhere-far, 25-cc0-bang-firework-sfx (tiếng nổ); fantozzis-footsteps-grasssand-stone, 100-cc0-sfx-2 (bước chân); 75-cc0-breaking-falling-hit-sfx, 100-cc0-metal-and-wood-sfx, 100-cc0-sfx, 35-wooden-crackshitsdestructions, metal-impact-sounds, glass-break, cave-in (va đập, đổ vỡ); gun-reload-sounds, handgun-reload-sound-effect, gun-reload-lock-or-click-sound, equipment-clicks-ii (nạp đạn). Đã cắt, trộn và cân lại độ to. Các âm còn lại do mã của game tạo ra.
+
+Thư viện: three.js (MIT). Tên súng là tên súng có thật, chỉ dùng để gọi đúng loại; game không liên quan tới nhà sản xuất nào. Thông số, phe, cửa hàng và bố cục bản đồ đều hư cấu.

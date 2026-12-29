@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.webp binary
+assets/**/*.json -diff
+vendor/*.js -diff

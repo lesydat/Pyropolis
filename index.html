@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Pyropolis</title>
+<meta name="claude:search" content="Pyropolis là game bắn súng chiến thuật góc nhìn thứ nhất 5 đấu 5 với bot, chạy trong trình duyệt, đồ họa tả thực. Có ba bản đồ: Phố Cổ Hà Nội (giải cứu con tin) và thị trấn Ý hư cấu Borgo San Felce (đặt và gỡ thuốc nổ) và Thao trường để thử súng. Người chơi chọn phe, mua súng theo hiệp; tường, mái nhà và đồ vật đều phá hủy được. Tactical FPS, destructible maps, giao diện tiếng Việt.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Big+Shoulders+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <canvas id="map" width="220" height="220"></canvas><div id="place"></div>
+  <div id="top"><span class="g" id="sg">0</span><div><b id="clock">0:00</b><small id="alive"></small></div><span class="l" id="sl">0</span></div>
+  <div id="feed"></div><div id="msg"></div><div id="banner"><b></b><span></span></div><div id="hint"></div>
+  <div id="act"><span></span><i><u></u></i></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b></div><div id="ladder"></div><div id="hitm"></div><div id="dirs"></div>
+  <div id="bl"><div class="st"><b id="hp">100</b><span>Máu</span></div><div class="st"><b id="ar">0</b><span id="arl">Giáp</span></div><div id="cash"></div></div>
+  <div id="br"><div id="slots"></div><div id="ammo"><b></b><span></span></div><div id="wname"></div></div>
+  <div id="spec"></div><div id="cmd" hidden></div><div id="fps"></div>
+</div>
+<section id="buy" hidden></section>
+<section id="score" hidden></section>
+<main id="menu">
+  <div id="poster">
+    <h1>Pyropolis</h1>
+    <p id="tag">Thị trấn San Felce, một chiều nắng. Hai phe, những con phố hẹp, và không bức tường nào đứng yên mãi.</p>
+    <div id="load"><i><u></u></i><span id="ltxt">Đang tải mã nguồn…</span></div>
+    <form id="opts" hidden></form>
+    <p id="mobile" hidden>Game cần chuột và bàn phím. Hãy mở trang này trên máy tính.</p>
+  </div>
+</main>
+<script>addEventListener('error',e=>{const t=document.getElementById('ltxt');if(t&&!window.booted)t.textContent='Lỗi khi tải: '+(e.message||'không tải được tệp')},true)</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
