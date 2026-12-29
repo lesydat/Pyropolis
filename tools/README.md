@@ -10,14 +10,15 @@ Cần Python 3.11 trở lên với `numpy pillow bpy`, và Node cho `lod.mjs` (`
 
 | Việc | Lệnh |
 | --- | --- |
-| Chuyển súng | `python $P/tools/models/guns.py -- $PWD $PWD/gout glock svd ...` |
-| Đưa súng vào game | `python $P/tools/models/merge.py guns gout glock svd` |
+| Chuyển súng | `python $P/tools/models/guns.py -- $PWD $PWD/gout glock lupo falco toro` |
+| Dựng súng chi tiết | `GUNS_IN=$PWD/gout python $P/tools/models/build_guns.py $PWD/bg [tên...]` (cần `gout/glock` cho Glock) |
+| Đưa súng vào game | `python $P/tools/models/merge.py guns bg` |
 | Dựng nhân vật và bàn tay | `MH_DATA=<dữ liệu MakeHuman> python $P/tools/models/characters.py $P/tools/models chars/char` |
 | Rút gọn lưới | `node $P/tools/models/lod.mjs chars/char chars/lod` |
 | Đóng gói nhân vật | `python $P/tools/models/pack.py chars/lod $P/assets/char` |
 | Đóng gói bàn tay | `python $P/tools/models/merge.py hands chars` |
 
-`guns.py` tìm mô hình trong `ph/` (Poly Haven, tải bằng `phget.py`), `oga/` và `gun2/` (OpenGameArt); đường dẫn từng khẩu nằm ở bảng `W`. Bảng còn vài mục cũ không dùng trong game: các khẩu tự dựng hình nằm ở `js/arsenal.js` và `js/weapons.js`.
+`guns.py` tìm mô hình trong `ph/` (Poly Haven, tải bằng `phget.py`), `oga/` và `gun2/` (OpenGameArt); đường dẫn từng khẩu nằm ở bảng `W`. Bảng còn vài mục cũ không dùng trong game: các khẩu tự dựng nằm ở `build_guns.py`, dùng bộ dựng `gunkit.py` (khối bo cạnh, khoét khe, nướng bóng khe và vết mòn cạnh vào màu đỉnh).
 
 `props.py`, `textures.py` và `fit.py` tạo đồ vật và vật liệu trong `assets/prop`, `assets/tex`.
 

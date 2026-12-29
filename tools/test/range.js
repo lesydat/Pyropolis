@@ -7,7 +7,7 @@ R.push('trúng/bắn '+G.rs.hits+'/'+G.rs.shots);
 for(const r of G.info.rack){at(r.p[0],77.2);aim(r.v);__g.step(2);const q=G.focus(me);if(!q||q.k!=='rack'||q.x!==r)R.push('KHÔNG lấy được '+r.id+' '+(q&&q.k+' '+(q.x.id||'')));else G.interact(me,false)}R.push('đang cầm '+me.cur+' '+JSON.stringify(me.inv));
 R.push('mua: '+['lupo','falco','ap','gl','m40','helm','he'].map(k=>k+':'+(G.buy(me,k)||'OK')).join(' '));
 // đạn vô hạn
-me.give('zanzara');me.cur='zanzara';me.sw=0;let s=0;at(49,60);for(let k=0;k<900;k++){ms.l=true;__g.step(1)}ms.l=false;R.push('sau 15 giây giữ cò: đạn '+JSON.stringify(me.ammo.zanzara)+' bắn '+G.rs.shots);
+me.give('mac10');me.cur='mac10';me.sw=0;let s=0;at(49,60);for(let k=0;k<900;k++){ms.l=true;__g.step(1)}ms.l=false;R.push('sau 15 giây giữ cò: đạn '+JSON.stringify(me.ammo.mac10)+' bắn '+G.rs.shots);
 // vật liệu & sập
 const cnt=()=>{let n=0;for(let i=0;i<__g.W.v.length;i+=1)if(__g.W.v[i]===1)n++;return n};me.give('aquila');G.explode(new V(8+7.2+1,5.2,62.2),{r:1.6,dmg:720,R:4,D:0,by:me,name:'x'});G.info.structs.forEach((s,i)=>{for(const c of s.cols.slice(0,2)){const o=[];for(let q=0;q<9;q++)__g.W.blast((c[0]+c[2])/2,5.3,(c[1]+c[3])/2,.9,2500,o);G.broke(o,null,me)}});__g.step(260);R.push('sập '+G.info.structs.map(s=>s.down)+' voxel vỡ '+cnt());
 at(49,74);const pz=me.pos.z;G.rebuild();__g.step(5);R.push('dựng lại: voxel vỡ '+cnt()+' đứng z '+me.pos.z.toFixed(1)+' súng '+me.cur+' sập '+G.info.structs.map(s=>s.down));

@@ -15,8 +15,8 @@ export function buildRange(W, I) {
   for (let x = 8; x <= 88; x += 10) { box(x, G, 79, x + 0.5, G + 3.5, 79.5, M.BETONG); box(x, G, 87, x + 0.5, G + 3.5, 87.5, M.BETONG); box(x, G + 3.5, 77, x + 0.5, G + 3.75, 88.5, M.THEP); } box(7, G + 3.75, 76.5, 90, G + 4, 89, M.TON);
   for (let x = 13; x < 88; x += 10) cl(x, G + 3.7, 83, 1.3);
   // bàn đặt súng: chân bê tông, mặt gỗ
-  const rack = [], ids = ['glock', 'usp', 'p228', 'fiveseven', 'toro', 'mac10', 'tmp', 'calabrone', 'ump', 'p90', 'm3', 'xm', 'galil', 'famas', 'lupo', 'falco', 'sg552', 'aug', 'scout', 'aquila', 'g3', 'sg550', 'martello']; box(39, G, LINE - 0.5, 59.5, G + 0.75, LINE + 0.25, M.BETONG); box(38.75, G + 0.75, LINE - 0.75, 59.75, G + 1, LINE + 0.5, M.PLANK);
-  ids.forEach((id, i) => rack.push({ id, p: [i < 11 ? 39.3 + i * 0.84 : 50.6 + (i - 11) * 0.8, G + 1.06, LINE - 0.1] })); box(48, G, LINE - 0.5, 50, G + 1, LINE + 0.25, 0); box(48, G, LINE - 0.75, 50, G + 1, LINE + 0.5, 0);
+  const rack = [], ids = ['glock', 'usp', 'p228', 'doppia', 'fiveseven', 'toro', 'mac10', 'tmp', 'calabrone', 'ump', 'p90', 'm3', 'xm', 'galil', 'famas', 'lupo', 'falco', 'sg552', 'aug', 'scout', 'aquila', 'g3', 'sg550', 'martello']; box(39, G, LINE - 0.5, 59.5, G + 0.75, LINE + 0.25, M.BETONG); box(38.75, G + 0.75, LINE - 0.75, 59.75, G + 1, LINE + 0.5, M.PLANK);
+  ids.forEach((id, i) => rack.push({ id, p: [i < 12 ? 39.3 + i * 0.765 : 50.6 + (i - 12) * 0.8, G + 1.06, LINE - 0.1] })); box(48, G, LINE - 0.5, 50, G + 1, LINE + 0.25, 0); box(48, G, LINE - 0.75, 50, G + 1, LINE + 0.5, 0);
   const sign = (x, y, z, i, ry = 0, w = 1.6) => { const it = I.put('bien', x, y, z, ry, { fix: 1, anchor: at(x, y - 0.4, z), col: rangeCell(i), s: { x: w / 2.6, y: w / 2.6 * 1.5, z: 1 } }); return it; };
   // ===== Khu bia: 10, 25, 50, 66 m =====
   const post = (x, z, i) => { box(x - 0.125, G, z - 0.125, x + 0.125, G + 1.75, z + 0.125, M.BEAM); sign(x, G + 1.6, z + 0.2, i, 0, 1.3); };

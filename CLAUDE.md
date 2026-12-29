@@ -36,13 +36,13 @@ Trong trang, `window.__g` cho phép điều khiển game: `__g.play()` phải g�
 
 - **Bản đồ** (`italy`, `hanoi`, `range`): 96 × 96 m, voxel 25 cm, lưới 384 × 80 × 384, mặt đất `G = 4` m. Hàm dựng nhận tọa độ mét.
 - **Phe**: `G` = Arche (kiểm soát), `L` = Stasis (kháng chiến). Trong assets, nhân vật vẫn tên `guardia` và `lupi`.
-- **Mã súng** giữ tên cũ, khác tên hiển thị: `falco` M4A1, `lupo` AK-47, `aquila` AWP, `calabrone` MP5, `martello` M249, `toro` Desert Eagle, `volpe` M1911, `gufo` Walther P38, `zanzara` Micro Uzi, `cinghiale` Remington 870, `nibbio` Mosin-Nagant, `istrice` M203, `mazza` búa tạ, `cuneo` mìn phá tường. Súng thêm sau dùng tên thật (`usp`, `p90`, `aug`...).
+- **Mã súng** giữ tên cũ, khác tên hiển thị: `falco` M4A1, `lupo` AK-47, `aquila` AWP, `calabrone` MP5, `martello` M249, `toro` Desert Eagle, `doppia` Beretta 92 đôi (mỗi tay một khẩu, cờ `dual`), `istrice` M203, `mazza` búa tạ, `cuneo` mìn phá tường. Súng thêm sau dùng tên thật (`usp`, `p90`, `aug`...).
 - **Hệ trục súng**: nòng về −Z, gốc tọa độ ở tay cầm, đơn vị mét.
 
 ### Thêm một khẩu súng
 
 1. Thông số trong `WP` và nhóm mua `BUY` (`js/weapons.js`).
-2. Mô hình: tự dựng trong `js/arsenal.js`, hoặc lưới trong `assets/gun/meshes.json` kèm `IDS` ở `js/guns.js`.
+2. Mô hình: viết hàm dựng trong `tools/models/build_guns.py` (bộ dựng `gunkit.py`, đơn vị mm), chạy rồi gộp bằng `merge.py guns`; thêm mã vào `IDS` ở `js/guns.js` và `GUN` ở `js/weapons.js`.
 3. `TRIG` (vị trí cò) và, nếu cần, `RH` (thế tay phải) trong `js/grasp.js`. Các ngón tự khép theo bề mặt súng.
 4. `STYLE` (kiểu thay đạn) trong `js/reload.js`; shotgun nạp từng viên thì không cần.
 5. Vị trí trên màn hình `P` trong `js/view.js`; danh sách mua của bot trong `js/bots.js`.
