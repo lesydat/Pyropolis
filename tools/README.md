@@ -1,0 +1,54 @@
+# Công cụ
+
+Game chạy không cần thư mục này, trừ `serve.mjs`. Các công cụ dưới đây dùng để dựng lại tài nguyên hoặc kiểm thử.
+
+Tài nguyên gốc (CC0, nhiều GB) không nằm trong kho. Nguồn ghi ở `assets/CREDITS.md` và `sound/urls.txt`. Tải về một **thư mục làm việc** riêng rồi chạy lệnh từ đó. Trong ví dụ, `$P` là đường dẫn tới kho này.
+
+## models: súng, nhân vật, đồ vật
+
+Cần Python 3.11 trở lên với `numpy pillow bpy`, và Node cho `lod.mjs` (`npm install` trong `tools/models`).
+
+| Việc | Lệnh |
+| --- | --- |
+| Chuyển súng | `python $P/tools/models/guns.py -- $PWD $PWD/gout glock svd ...` |
+| Đưa súng vào game | `python $P/tools/models/merge.py guns gout glock svd` |
+| Dựng nhân vật và bàn tay | `MH_DATA=<dữ liệu MakeHuman> python $P/tools/models/characters.py $P/tools/models chars/char` |
+| Rút gọn lưới | `node $P/tools/models/lod.mjs chars/char chars/lod` |
+| Đóng gói nhân vật | `python $P/tools/models/pack.py chars/lod $P/assets/char` |
+| Đóng gói bàn tay | `python $P/tools/models/merge.py hands chars` |
+
+`guns.py` tìm mô hình trong `ph/` (Poly Haven, tải bằng `phget.py`), `oga/` và `gun2/` (OpenGameArt); đường dẫn từng khẩu nằm ở bảng `W`. Bảng còn vài mục cũ không dùng trong game: các khẩu tự dựng hình nằm ở `js/arsenal.js` và `js/weapons.js`.
+
+`props.py`, `textures.py` và `fit.py` tạo đồ vật và vật liệu trong `assets/prop`, `assets/tex`.
+
+## sound: âm thanh
+
+Cần `numpy py7zr` và `ffmpeg`. Trong thư mục làm việc: tải bằng `get.sh <tên> <địa chỉ>` theo `urls.txt` (vào `dl/`), giải nén tệp zip vào `raw/<tên>/`, tệp 7z vào `x7/<tên>/` bằng `un7.py` (bộ súng thật vào `x7/ffsl/`). Bộ Superpowers giải nén vào `dl2/c/`. Rồi chạy đúng thứ tự:
+
+```
+python $P/tools/sound/build.py   # âm chung
+python $P/tools/sound/own.py     # các hàm và lớp tiếng súng
+python $P/tools/sound/own2.py    # súng của người khác
+python $P/tools/sound/own3.py    # súng của người chơi
+```
+
+Kết quả ghi vào `assets/snd/pack.json`.
+
+## test: kiểm thử
+
+Cần Playwright kèm Chromium và máy chủ đang chạy (`node tools/serve.mjs 8080`). Ảnh chụp nằm ở `tools/test/out/`.
+
+```
+MAP=range node tools/test/run.js weapons
+MAP=hanoi MODE=rescue node tools/test/run.js match
+```
+
+| Bài | Kiểm tra |
+| --- | --- |
+| `match` | Bot đấu trọn trận (`MAP=hanoi MODE=rescue` hoặc `MAP=italy MODE=bomb`) |
+| `balance` | Tỉ lệ thắng hai phe (`T` mili giây, `GL=crate`) |
+| `range`, `weapons` | Thao trường; mua, bắn, thay đạn mọi khẩu |
+| `struct-intact`, `struct-damage` | Nhà nguyên vẹn không tự sập; phá theo kịch bản `SC` |
+| `ladder`, `zoom` | Thước phóng lựu khớp đường đạn; các mức phóng |
+| `sound-decode`, `sound-level` | Giải mã và độ to âm thanh |
+| `view`, `reload`, `grip-closeup`, `sunlight` | Ảnh góc nhìn, thay đạn, tay cầm, ánh sáng (`G="glock falco"`) |

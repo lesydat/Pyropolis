@@ -1,0 +1,8 @@
+// phá theo kịch bản, đo % khối phía trên còn lại sau 6 giây
+module.exports=async(p,shot)=>{const S=JSON.parse(process.env.SC);await p.evaluate(()=>{__g.play();const G=__g.game;G.state='live';G.frozen=false;G.t=999;for(const a of G.actors){a.bot=null;}G.me.pos.set(49,4.1,85);document.getElementById('hud').style.display='none'});
+for(const s of S){const r=await p.evaluate((s)=>{const G=__g.game,W=__g.W,v=W.v,NX=384,SY=384*384;W.restore();G.st.reset();G.load=null;for(const q of G.info.structs||[])q.down=false;__g.fx.clear();G.wq.length=0;
+const cnt=()=>{let n=0;const[a,b,c,d]=s.box;for(let y=Math.round(s.y*4);y<80;y++)for(let z=b*4;z<d*4;z++)for(let x=a*4;x<c*4;x++){const k=v[x+z*NX+y*SY];if(k>1&&k!==17)n++}return n};const n0=cnt(),out=[];
+for(const[a,b,c,d,y0,y1]of s.cut)for(let y=Math.round((y0||4)*4);y<Math.round((y1||6.5)*4);y++)for(let z=Math.round(b*4);z<Math.round(d*4);z++)for(let x=Math.round(a*4);x<Math.round(c*4);x++){const i=x+z*NX+y*SY;if(v[i]>1)out.push(i,v[i])}
+G.st.log=[];if(out.length)W.crushSet(out);const cam=s.cam;let mx=0;for(let i=0;i<150;i++){const t=performance.now();__g.step(1,1/30);mx=Math.max(mx,performance.now()-t)}
+const n1=cnt();return `${s.n}: cắt ${out.length/2} khối, còn đứng ${(100*n1/n0).toFixed(0)}% · ${G.st.log.length} lượt tính · khung lâu nhất ${mx.toFixed(0)} ms · ${JSON.stringify(G.st.log.filter(l=>l.sets.length||l.wr>1).slice(0,5))}`},s);console.log(r);
+if(s.cam){await p.evaluate((c)=>{const G=__g.game,me=G.me;me.pos.set(c[0],c[1],c[2]);me.yaw=c[3];me.pitch=c[4];me.vel.set(0,0,0);__g.step(1,1/30);__g.frame()},s.cam);await shot('out/st_'+s.id)}}}

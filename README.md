@@ -36,4 +36,6 @@ Mở `http://localhost:8080` bằng Chrome, Edge hoặc Firefox bản mới, có
 | `js/character.js`, `js/view.js` | Nhân vật và súng góc nhìn thứ nhất |
 | `js/main.js`, `js/hud.js` | Khởi động, điều khiển, giao diện |
 
+Công cụ dựng tài nguyên và kiểm thử: xem `tools/README.md`.
+
 Thư viện: three.js 0.180 (giấy phép MIT, trong `vendor/`).
