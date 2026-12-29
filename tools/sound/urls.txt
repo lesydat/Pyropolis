@@ -35,3 +35,14 @@ metal-impact-sounds https://opengameart.org/sites/default/files/thud3.wav
 muffled-distant-explosion https://opengameart.org/sites/default/files/NenadSimic%20-%20Muffled%20Distant%20Explosion.wav
 shotgun-reload-sound-effects https://opengameart.org/sites/default/files/shotgunsounds.zip
 the-free-firearm-sound-library https://opengameart.org/sites/default/files/Prepared%20SFX%20Library.7z
+freesound-388054 https://freesound.org/s/388054/
+freesound-390970 https://freesound.org/s/390970/
+freesound-632821 https://freesound.org/s/632821/
+freesound-396327 https://freesound.org/s/396327/
+freesound-421710 https://freesound.org/s/421710/
+freesound-514228 https://freesound.org/s/514228/
+freesound-473846 https://freesound.org/s/473846/
+freesound-564480 https://freesound.org/s/564480/
+freesound-837447 https://freesound.org/s/837447/
+freesound-609587 https://freesound.org/s/609587/
+freesound-539968 https://freesound.org/s/539968/

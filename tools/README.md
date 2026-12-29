@@ -14,6 +14,7 @@ Cần Python 3.11 trở lên với `numpy pillow bpy`, và Node cho `lod.mjs` (`
 | Dựng súng chi tiết | `GUNS_IN=$PWD/gout python $P/tools/models/build_guns.py $PWD/bg [tên...]` (cần `gout/glock` cho Glock) |
 | Đưa súng vào game | `python $P/tools/models/merge.py guns bg` |
 | Dựng nhân vật và bàn tay | `MH_DATA=<dữ liệu MakeHuman> python $P/tools/models/characters.py $P/tools/models chars/char` |
+| Chỉ dựng lại hai nhân vật chính và bàn tay | thêm `HANDS_ONLY=1` trước lệnh trên |
 | Rút gọn lưới | `node $P/tools/models/lod.mjs chars/char chars/lod` |
 | Đóng gói nhân vật | `python $P/tools/models/pack.py chars/lod $P/assets/char` |
 | Đóng gói bàn tay | `python $P/tools/models/merge.py hands chars` |
@@ -31,6 +32,7 @@ python $P/tools/sound/build.py   # âm chung
 python $P/tools/sound/own.py     # các hàm và lớp tiếng súng
 python $P/tools/sound/own2.py    # súng của người khác
 python $P/tools/sound/own3.py    # súng của người chơi
+python $P/tools/sound/own4.py    # bản đang dùng: thêm trầm và đuôi vang cho súng, nổ, đổ sập (cần fs/<số>.mp3 từ Freesound)
 ```
 
 Kết quả ghi vào `assets/snd/pack.json`.

@@ -49,7 +49,7 @@ Trong trang, `window.__g` cho phép điều khiển game: `__g.play()` phải g�
 
 ### Kết cấu chịu lực (`js/struct.js`)
 
-Sau mỗi lần vỡ, phần còn lại được so với bản nguyên vẹn (`W.orig`) theo nhịp vượt, thăng bằng và sức nén, tính rải trên nhiều khung hình. Mái 4 cột khai báo `need` trong `structs` của bản đồ dùng luật riêng ở `checkLoad` (`js/game.js`). Cột phải chạm xà hoặc mái, nếu hở một voxel thì phá cột sẽ không có tác dụng.
+Sau mỗi lần vỡ, phần còn lại được so với bản nguyên vẹn (`W.orig`) theo nhịp vượt, thăng bằng (trọng tâm từng mảng so với vùng chân đỡ) và sức nén, tính rải trên nhiều khung hình. Mọi công trình, kể cả đình 4 cột, dùng chung bộ tính này; không thêm luật đếm cột riêng. Cột phải chạm xà hoặc mái, nếu hở một voxel thì phá cột sẽ không có tác dụng.
 
 ## Quy ước
 

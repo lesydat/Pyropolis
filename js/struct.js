@@ -5,9 +5,9 @@ import { hash } from './util.js';
 const V3 = THREE.Vector3, Y0 = 15, HL = NY - Y0, R = 8; // Y0: lớp mặt đất; R: bán kính san tải (2 m)
 // wt: trọng lượng, sp: tầm vươn tối đa tính bằng voxel, cp: tải mỗi voxel chịu được
 const wt = new Float32Array(MAT.length), sp = new Uint8Array(MAT.length), cp = new Float32Array(MAT.length);
-MAT.forEach((k, i) => { if (!k) return; const a = i === M.THEP || i === M.METAL ? [1.2, 20, 900] : i === M.BETONG || i === M.BTVO ? [1.2, 11, 260] : k.snd === 'metal' ? [0.3, 9, 200] : i === M.BEAM || i === M.SON ? [0.6, 11, 150] : k.snd === 'wood' ? [0.5, 8, 110] : i === M.ROOF || i === M.NGOI ? [0.6, 6, 80] : i === M.ASHLAR || i === M.DAX || i === M.TRAV || i === M.MARBLE ? [1, 8, 170] : [1, 7, 105]; wt[i] = a[0]; sp[i] = a[1]; cp[i] = a[2]; });
+MAT.forEach((k, i) => { if (!k) return; const a = i === M.THEP || i === M.METAL ? [1.2, 13, 900] : i === M.BETONG || i === M.BTVO ? [1.2, 11, 260] : k.snd === 'metal' ? [0.3, 9, 200] : i === M.BEAM || i === M.SON ? [0.6, 11, 150] : k.snd === 'wood' ? [0.5, 8, 110] : i === M.ROOF || i === M.NGOI ? [0.6, 6, 80] : i === M.ASHLAR || i === M.DAX || i === M.TRAV || i === M.MARBLE ? [1, 8, 170] : [1, 7, 105]; wt[i] = a[0]; sp[i] = a[1]; cp[i] = a[2]; });
 export class Struct {
-  constructor(w, skip) { this.w = w; this.skip = skip; this.jobs = []; this.cur = null; this.base = new Map(); this.onCrush = () => {}; this.t = 0; this.log = null; }
+  constructor(w) { this.w = w; this.jobs = []; this.cur = null; this.base = new Map(); this.onCrush = () => {}; this.t = 0; this.log = null; }
   reset() { this.jobs.length = 0; this.cur = null; }
   add(lx, lz, hx, hz, wait = 0.12) { for (const j of this.jobs) if (Math.max(j.hx, hx) - Math.min(j.lx, lx) < 60 && Math.max(j.hz, hz) - Math.min(j.lz, lz) < 60) { j.lx = Math.min(j.lx, lx); j.lz = Math.min(j.lz, lz); j.hx = Math.max(j.hx, hx); j.hz = Math.max(j.hz, hz); return; } this.jobs.push({ lx, lz, hx, hz, t: this.t + wait }); }
   step(dt, ms) {
@@ -32,20 +32,20 @@ export class Struct {
     // từng mảng nằm ngang: trọng tâm có nằm trong vùng các chỗ tựa không
     const B = new Uint8Array(N), seen = new Uint8Array(N), bad = []; for (const c0 of ord) {
       if (!S[c0] || seen[c0]) continue; const L = [c0], ct = []; seen[c0] = 1; let mx = 0, W0 = 0, cx = 0, cz = 0; for (let k = 0; k < L.length; k++) { const c = L[k], x = c % w, z = ((c / w) | 0) % d, q = wt[g[c]]; mx = Math.max(mx, S[c]); W0 += q; cx += x * q; cz += z * q; for (const e of [x > 0 ? c - 1 : -1, x < w - 1 ? c + 1 : -1, z > 0 ? c - w : -1, z < d - 1 ? c + w : -1, c - A, c + A]) { if (e < A || e >= N || g[e] < 2 || S[e] === 255) continue; if (!S[e]) ct.push(e); else if (!seen[e]) { seen[e] = 1; L.push(e); } } if (k % 5000 === 4999) yield; }
-      if (mx <= 6 || !ct.length) continue; cx /= W0; cz /= W0; let vio = 0, dir = null; for (let k = 0; k < 32; k++) { const X = Math.cos(k * Math.PI / 16), Z = Math.sin(k * Math.PI / 16); let m = -1e9; for (const e of ct) m = Math.max(m, (e % w) * X + (((e / w) | 0) % d) * Z); const v = cx * X + cz * Z - m - 1.5; if (v > vio) { vio = v; dir = [X, Z]; } } if (dir) { for (const c of L) B[c] = 1; if (live) bad.push({ L, dir }); }
+      if (mx <= 6 || !ct.length) continue; cx /= W0; cz /= W0; let vio = 0, dir = null; for (let k = 0; k < 32; k++) { const X = Math.cos(k * Math.PI / 16), Z = Math.sin(k * Math.PI / 16); let m = -1e9; for (const e of ct) m = Math.max(m, (e % w) * X + (((e / w) | 0) % d) * Z); const v = cx * X + cz * Z - m - 1.5; if (v > vio) { vio = v; dir = [X, Z]; } } if (dir) { for (const c of L) B[c] = 1; if (live) bad.push({ L, ct, dir }); }
     }
     return { g, S, st, B, bad };
   }
   *run(j) {
     const al = (v) => v & ~15, x0 = Math.max(0, al(j.lx - 40)), z0 = Math.max(0, al(j.lz - 40)), W = { x0, z0, w: Math.min(NX, al(j.hx + 56)) - x0, d: Math.min(NZ, al(j.hz + 56)) - z0 }, w = W.w, A = w * W.d, key = [x0, z0, w, W.d].join(); let b = this.base.get(key); if (!b) { const o = yield* this.solve(this.w.orig, W, false); b = { S: o.S, st: o.st, B: o.B, g: o.g }; this.base.set(key, b); if (this.base.size > 4) this.base.delete(this.base.keys().next().value); }
-    const o = yield* this.solve(this.w.v, W, true), { g, S, st, bad } = o, N = g.length, sk = this.skip.map((s) => [s[0] * 4 - x0, s[1] * 4 - z0, s[2] * 4 - x0, s[3] * 4 - z0]), no = (c) => { const x = c % w, z = ((c / w) | 0) % W.d; for (const s of sk) if (x >= s[0] && x < s[2] && z >= s[1] && z < s[3]) return true; return false; };
+    const o = yield* this.solve(this.w.v, W, true), { g, S, st, bad } = o, N = g.length;
     const I = (c) => x0 + c % w + (z0 + ((c / w) | 0) % W.d) * NX + (((c / A) | 0) + Y0) * SY, F = new Uint8Array(N), sets = [];
     // 2. mất thăng bằng: cả mảng đổ về phía không còn chỗ tựa
-    for (const { L } of bad) { let q = 0; for (const c of L) q += b.B[c]; if (q > L.length * 0.5 || no(L[0])) continue; for (const c of L) F[c] = 1; }
+    for (const { L, ct } of bad) { let q = 0; for (const c of L) q += b.B[c]; if (q > L.length * 0.5) continue; for (const c of L) F[c] = 1; for (const c of new Set(ct)) { const x = c % w, z = ((c / w) | 0) % W.d, o = c - x - z * w; let m = 0; for (let e = Math.max(0, z - 4); e <= Math.min(W.d - 1, z + 4); e++) for (let f = Math.max(0, x - 4); f <= Math.min(w - 1, x + 4); f++) if (g[o + e * w + f] > 1 && !S[o + e * w + f]) m++; if (m <= 10) F[c] = 1; } } // đầu cột mảnh gãy theo mái
     yield; // 1. vươn quá xa
-    for (let c = A; c < N; c++) { const s = S[c]; if (g[c] < 2 || !s || s === 255 || F[c] || b.S[c] === 255 && b.g[c] > 1) continue; const s0 = b.g[c] > 1 ? b.S[c] : 0; if (s > sp[g[c]] && s > s0 + 4 && !no(c)) F[c] = 1; }
+    for (let c = A; c < N; c++) { const s = S[c]; if (g[c] < 2 || !s || s === 255 || F[c] || b.S[c] === 255 && b.g[c] > 1) continue; const s0 = b.g[c] > 1 ? b.S[c] : 0; if (s > sp[g[c]] && s > s0 + 4 || s > sp[g[c]] * 1.6 && s > s0) F[c] = 1; }
     const cap = (c) => Math.max(cp[g[c]], b.st[c] * 2.1); // 3. chỗ tựa bị nghiền
-    let wr = 1, wc = -1; for (let c = A; c < N; c++) if (st[c] && st[c] > cp[g[c]] && !F[c]) { const r = st[c] / cap(c); if (r > wr && !no(c) && MAT[g[c]].hp !== Infinity) { wr = r; wc = c; } } yield;
+    let wr = 1, wc = -1; for (let c = A; c < N; c++) if (st[c] && st[c] > cp[g[c]] && !F[c]) { const r = st[c] / cap(c); if (r > wr && MAT[g[c]].hp !== Infinity) { wr = r; wc = c; } } yield;
     for (let c0 = A; c0 < N; c0++) { if (F[c0] !== 1) continue; const L = [c0], ct = []; F[c0] = 2; for (let k = 0; k < L.length; k++) { const c = L[k], x = c % w, z = ((c / w) | 0) % W.d; for (const e of [x > 0 ? c - 1 : -1, x < w - 1 ? c + 1 : -1, z > 0 ? c - w : -1, z < W.d - 1 ? c + w : -1, c - A, c + A]) { if (e < A || e >= N || g[e] < 2) continue; if (F[e] === 1) { F[e] = 2; L.push(e); } else if (!F[e] && S[e] !== 255) ct.push(e); } } sets.push([L, ct]); }
     this.log?.push({ sets: sets.map((s) => s[0].length), wr: +wr.toFixed(2) }); let hit = false;
     for (const [L, ct] of sets) { const l = L.map(I).filter((i) => this.w.v[i] > 1 && MAT[this.w.v[i]].hp !== Infinity); if (!l.length) continue; hit = true; this.w.dropSet(l, this.hinge(L, ct, W)); }
