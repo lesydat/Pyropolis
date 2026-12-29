@@ -14,10 +14,10 @@ import { loadSounds, Audio } from './audio.js';
 import { Game, TEAM } from './game.js';
 import { Hud } from './hud.js';
 import { View } from './view.js';
-import { WP, zoomOf, BUY } from './weapons.js';
+import { WP, zoomOf, BUY, gunGeo } from './weapons.js';
 const WARM = BUY.flatMap((b) => b[1]);
 import { loadHumans } from './humans.js';
-import { loadHands } from './grasp.js';
+import { loadHands, solids } from './grasp.js';
 import { loadGuns } from './guns.js';
 import { loadProps, PROPS } from './props.js';
 import { Birds } from './birds.js';
@@ -34,7 +34,7 @@ async function boot() {
   await prog(0.03, 'Đang nạp vật liệu…'); try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); } catch { $('ltxt').textContent = 'Trình duyệt chưa bật WebGL 2. Hãy bật tăng tốc phần cứng rồi tải lại trang.'; return; }
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false; const tex = await makeTextures(S.q === 'low' ? 512 : 1024, (p) => prog(0.03 + p * 0.3, 'Đang nạp vật liệu…')); X.initU(tex, null, [0, 1, 0]); ptex = particleTexture(); await Promise.race([Promise.all(['900 40px "Big Shoulders Display"', '700 40px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, 'PHỞ BÒ ữợ'))).catch(() => {}), new Promise((q) => setTimeout(q, 2500))]);
   mats = { world: X.voxelMat(), prop: X.propMat(), prop2: X.propMat({ key: 'ds' }), cloth: X.clothMat(), glass: X.glassMat(), water: X.waterMat(), sign: X.signMat(signAtlas()) }; mats.prop2.side = THREE.DoubleSide; mats.props = PROPS; for (const k of ['ger', 'lemon', 'cypress', 'ivy', 'da', 'bang', 'lieu', 'sen']) mats[k] = X.leafMat(leafTexture(k));
-  await Promise.all([loadSounds().catch((e) => console.warn(e)), loadHumans().then(() => loadHands().catch((e) => console.warn(e))), loadProps(), loadGuns((k) => prog(0.33 + k * 0.06, 'Đang gọi quân và nạp đạn…'))]);
+  await Promise.all([loadSounds().catch((e) => console.warn(e)), loadHumans().then(() => loadHands().catch((e) => console.warn(e))), loadProps(), loadGuns((k) => prog(0.33 + k * 0.06, 'Đang gọi quân và nạp đạn…'))]); for (const [i, id] of WARM.entries()) { const g = WP[id] && !WP[id].nade && WP[id].slot < 3 && gunGeo(id); if (g && !g.d.melee) { solids(id, g); if (i % 4 === 0) await prog(0.39, 'Đang ướm tay vào súng…'); } }
   const pm = new THREE.PMREMGenerator(r), es = new THREE.Scene(); es.add(X.makeSky()); env = pm.fromScene(es, 0, 0.1, 10).texture;
   sun = new THREE.DirectionalLight(0xffdcae, 5.2); sun.castShadow = true; const c = sun.shadow.camera; c.left = c.bottom = -58; c.right = c.top = 58; c.near = 20; c.far = 190; sun.shadow.normalBias = 0.045; sun.shadow.bias = -0.0004; sun.target.position.set(48, 6, 48); sun.shadow.autoUpdate = false;
   cam = new THREE.PerspectiveCamera(74, 1, 0.05, 900); post = new X.Post(r); au = new Audio(); au.vol = S.vol; au.style = S.gs; au.occ = (p) => !W.los(cam.position.x, cam.position.y, cam.position.z, p.x, p.y + 1.2, p.z); hud = new Hud(); view = new View(null, env); if (!MAPS[S.map]) S.map = 'italy';

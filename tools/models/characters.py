@@ -145,14 +145,14 @@ def build(name,sp,skin,outfit,shoes,colf,gear):
     if G.get('knee'):
         for s in 'LR': k=J(p,'lowerleg01.'+s); k=k+np.array([0,.05,.62]); boxat(k,(0,.06,1),.98,1.2,.26,.13,'blk','sh'+s)
     if glv.any(): # tay góc nhìn thứ nhất: bàn tay duỗi, trọng số từng đốt ngón, để game tự uốn theo từng khẩu súng
-        # cẳng tay để trần: da từ dưới găng lên tới bắp tay, cổ găng có đai màu của phe
+        # cẳng tay để trần: da từ dưới găng lên tới bắp tay, viền găng mỏng ngay cổ tay
         full=np.zeros(NV,bool); full[:13380]=True; Bp=basemesh(p,full); np0=normals(Bp['v'],Bp['t']); fn=[f'finger{f}-{k}.{s}' for s in 'LR' for f in range(1,6) for k in(1,2,3)]; bi={x['name']:i for i,x in enumerate(BONES)}
         X=np.c_[Bp['W'],FW[:len(Bp['v'])][:,[bi[n] for n in fn]]]; Bp['W']=X; M2=Mesh(); V0=Bp['v']; tt=np.full(len(V0),99.)
         for s in 'LR': wr=J(p,'wrist.'+s); d=J(p,'lowerarm01.'+s)-wr; d/=np.linalg.norm(d); m=X[:,BI['fa'+s]]+X[:,BI['ha'+s]]+X[:,BI['ua'+s]]>.5; tt[m]=((V0-wr)@d)[m]
         guv=lambda v:at.uv('glove',np.stack([(v[:,1]*.35+v[:,2]*.2)%1,(v[:,0]*.3)%1],1)*.9+.05)
-        cut=lambda f:clipm(Bp,f); g1=cut(.42-tt); M2.add(g1['v']+normals(g1['v'],g1['t'])*.035,g1['W'],g1['t'],guv(g1['v']),g1['t'],normals(g1['v'],g1['t']))
-        aw=X[:,[BI[b+s] for b in('ua','fa','ha') for s in 'LR']].sum(1); ok=((tt[Bp['t']]>.16)&(tt[Bp['t']]<4.5)&(aw[Bp['t']]>.97)).all(1); M2.add(V0,X,Bp['t'][ok],at.uv('skin',Bp['uv']),Bp['tu'][ok],np0)
-        cf=cut(np.minimum(tt-.12,.56-tt)); v,W,t,ids=shell(cf,np.ones(len(cf['t']),bool),.085,2,.04); M2.add(v,W,t,at.uv('cuff',np.stack([(v[:,1]*.4+v[:,2]*.3)%1*.3+.05,(v[:,0]*.2)%1*.2+.7],1)))
+        cut=lambda f:clipm(Bp,f); g1=cut(.12-tt); M2.add(g1['v']+normals(g1['v'],g1['t'])*.035,g1['W'],g1['t'],guv(g1['v']),g1['t'],normals(g1['v'],g1['t']))
+        aw=X[:,[BI[b+s] for b in('ua','fa','ha') for s in 'LR']].sum(1); ok=((tt[Bp['t']]>-.1)&(tt[Bp['t']]<4.5)&(aw[Bp['t']]>.97)).all(1); M2.add(V0,X,Bp['t'][ok],at.uv('skin',Bp['uv']),Bp['tu'][ok],np0)
+        cf=cut(np.minimum(tt-.02,.13-tt)); v,W,t,ids=shell(cf,np.ones(len(cf['t']),bool),.05,2,.03); M2.add(v,W,t,guv(v))
         fy0=S['v'][:,1].min(); k0=G.get('H',1.8)/(hd[:,1].max()-fy0); cv=lambda x:np.stack([-x[...,0]*k0,(x[...,1]-fy0)*k0,-x[...,2]*k0],-1); fl=np.array([-1,1,-1]); P2=cv(np.concatenate(M2.P)); N2=np.concatenate(M2.N)*fl; U2=np.concatenate(M2.U); X2=np.concatenate(M2.W); T2=np.concatenate(M2.T); import base64; H={}
         for si,s in enumerate('LR'):
             fa=X2[:,BI['fa'+s]]+X2[:,BI['ua'+s]]; w=fa+X2[:,BI['ha'+s]]; T=T2[(w[T2]>.35).all(1)]; ix,inv=np.unique(T,return_inverse=True); e=lambda x:base64.b64encode(x.tobytes()).decode(); wr=J(p,'wrist.'+s); aa=J(p,'finger2-1.'+s)-wr; bb=J(p,'finger5-1.'+s)-wr; pn=np.cross(aa,bb)*(1 if s=='L' else -1); pn/=np.linalg.norm(pn); jh=[];ax=[];tl=[]
@@ -176,8 +176,8 @@ def tint(c,g=.55,dark=1):
     def f(v): l=v.mean(2,keepdims=True); return (v*(1-g)+l*g*1.0)*c*dark
     return f
 MU='macrodetails/universal-male-young-'; CA='macrodetails/caucasian-male-young'; AS='macrodetails/asian-male-young'
-build('guardia',{CA:1,MU+'maxmuscle-averageweight':.45},'skin_young_caucasian_male.jpg','male_casualsuit01','shoes01',tint((.72,.8,.9),.75,1.0),dict(shoef=tint((.42,.38,.34),.9,1),col=(.2,.22,.25),hcol=(.24,.27,.3),knit=(.13,.14,.16),glove=(.2,.21,.22),cuff=(.055,.12,.19),mask='low',helmet=1,vest=1,knee=1,gloves=1,pack=0))
-build('lupi',{CA:.4,AS:.6,MU+'averagemuscle-averageweight':1},'skin_young_asian_male.jpg' if os.path.exists(D+'textures/skin_young_asian_male.jpg') else 'skin_young_caucasian_male2.jpg','male_casualsuit05','shoes04',None,dict(col=(.3,.25,.17),knit=(.16,.13,.12),glove=(.26,.2,.14),cuff=(.33,.13,.05),mask='full',cap=0,vest=1,gloves=1,pack=1))
+build('guardia',{CA:1,MU+'maxmuscle-averageweight':.45},'skin_young_caucasian_male.jpg','male_casualsuit01','shoes01',tint((.72,.8,.9),.75,1.0),dict(shoef=tint((.42,.38,.34),.9,1),col=(.2,.22,.25),hcol=(.24,.27,.3),knit=(.13,.14,.16),glove=(.2,.21,.22),mask='low',helmet=1,vest=1,knee=1,gloves=1,pack=0))
+build('lupi',{CA:.4,AS:.6,MU+'averagemuscle-averageweight':1},'skin_young_asian_male.jpg' if os.path.exists(D+'textures/skin_young_asian_male.jpg') else 'skin_young_caucasian_male2.jpg','male_casualsuit05','shoes04',None,dict(col=(.3,.25,.17),knit=(.16,.13,.12),glove=(.26,.2,.14),mask='full',cap=0,vest=1,gloves=1,pack=1))
 if os.environ.get('HANDS_ONLY'): sys.exit()
 build('civil_m',{AS:1,MU+'averagemuscle-averageweight':1},'skin_middleage_asian_male.jpg','male_casualsuit03','shoes06',None,dict(hair='short02',H=1.72))
 FU='macrodetails/universal-female-young-'

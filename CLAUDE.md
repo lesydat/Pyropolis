@@ -22,7 +22,7 @@ Không có bước build, không có gói phụ thuộc: ES module thuần, thre
 | --- | --- |
 | Luật chơi, bot, vũ khí | `weapons`; `match` với `MAP=hanoi MODE=rescue` và `MAP=italy MODE=bomb` |
 | Bản đồ, kết cấu | `struct-intact` trên cả ba bản đồ: nhà nguyên vẹn không được tự sập (`sai: 0`) |
-| Tay, góc nhìn, thay đạn | `view`, `reload`, `grip-closeup`, rồi **xem ảnh** trong `tools/test/out/` |
+| Tay, góc nhìn, thay đạn | `clip` (`TEAM=G` và `TEAM=L`: tay không được xuyên súng), `view`, `grip-closeup`, `reload-closeup`, rồi **xem ảnh** trong `tools/test/out/` |
 | Đạn phóng lựu | `ladder`: mọi nấc phải lệch 0 m |
 | Âm thanh | `sound-decode`, `sound-level`: súng của người chơi phải to hơn súng bot |
 
@@ -46,6 +46,10 @@ Trong trang, `window.__g` cho phép điều khiển game: `__g.play()` phải g�
 3. `TRIG` (vị trí cò) và, nếu cần, `RH` (thế tay phải) trong `js/grasp.js`. Các ngón tự khép theo bề mặt súng.
 4. `STYLE` (kiểu thay đạn) trong `js/reload.js`; shotgun nạp từng viên thì không cần.
 5. Vị trí trên màn hình `P` trong `js/view.js`; danh sách mua của bot trong `js/bots.js`.
+
+### Tay góc nhìn thứ nhất
+
+`js/solid.js` dựng khối đặc (trường khoảng cách) cho từng phần của súng, tính ở màn hình tải. `js/grasp.js` đặt lòng bàn tay và khép ngón theo khối đó; `js/reload.js` tính đường tay tránh thân súng (`clearance`) và áp phần da còn chạm ra ngoài bề mặt (`press`). Tay trần, găng ngắn tới cổ tay; mọi vũ khí đều dùng tay này, không lấy cánh tay có ống tay áo từ lưới nhân vật.
 
 ### Kết cấu chịu lực (`js/struct.js`)
 

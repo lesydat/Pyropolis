@@ -30,7 +30,7 @@ Mở `http://localhost:8080` bằng Chrome, Edge hoặc Firefox bản mới, có
 | `js/game.js` | Luật hiệp, kinh tế, đạn đạo, nổ, đặt và gỡ thuốc nổ, con tin |
 | `js/bots.js`, `js/nav.js` | AI của bot và tìm đường (tự cập nhật khi tường vỡ) |
 | `js/weapons.js` | Thông số vũ khí (chỉnh cân bằng ở đây); mô hình súng nằm ở `assets/gun/meshes.json` |
-| `js/grasp.js`, `js/reload.js` | Bàn tay có khớp ôm theo từng khẩu, thao tác thay đạn |
+| `js/solid.js`, `js/grasp.js`, `js/reload.js` | Bàn tay có khớp ôm theo từng khẩu, thao tác thay đạn |
 | `js/gfx.js`, `js/textures.js`, `js/effects.js` | Vật liệu, hậu kỳ, vật liệu quét, hiệu ứng |
 | `js/audio.js` | Âm thanh: bản thu trong `assets/snd/`, phần còn lại do mã tổng hợp |
 | `js/character.js`, `js/view.js` | Nhân vật và súng góc nhìn thứ nhất |

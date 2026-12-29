@@ -54,4 +54,6 @@ MAP=hanoi MODE=rescue node tools/test/run.js match
 | `struct-intact`, `struct-damage` | Nhà nguyên vẹn không tự sập; phá theo kịch bản `SC` |
 | `ladder`, `zoom` | Thước phóng lựu khớp đường đạn; các mức phóng |
 | `sound-decode`, `sound-level` | Giải mã và độ to âm thanh |
+| `clip` | Đo tay xuyên vào súng lúc cầm và suốt lúc thay đạn (`G="usp lupo"`, `TEAM=G`) |
+| `reload-closeup` | Cận cảnh tay lúc thay đạn (`C="lupo:.5 falco*:.5 he:-1"`) |
 | `view`, `reload`, `grip-closeup`, `sunlight` | Ảnh góc nhìn, thay đạn, tay cầm, ánh sáng (`G="glock falco"`) |
